@@ -1,0 +1,37 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    long long N;
+    cin >> N;
+    vector<long long> a(N);
+    for (long long i = 0; i < N; i++) {
+        cin >> a[i];
+    }
+    sort(a.begin(), a.end());
+    long long maxfreq = 1, count = 0, currfreq = 1;
+for (long long i = 1; i < N; i++) {
+        if (a[i] == a[i-1]) {
+            currfreq++;
+        } else {
+            if (currfreq > maxfreq) {
+                maxfreq = currfreq;
+                count = 1;
+            } else if (currfreq == maxfreq) {
+                count++;
+            }
+            currfreq = 1;
+        } 
+    }
+    if (currfreq > maxfreq) {
+        maxfreq = currfreq;
+        count = 1;
+    } else if (currfreq == maxfreq) {
+        count++;
+    }
+cout << count << endl;
+    return 0;
+
+}
